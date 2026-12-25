@@ -890,6 +890,32 @@
         "order": 1
       },
       {
+        "id": 116,
+        "title": "GlassPlay",
+        "description": "Personalised video sessions for hyperbaric chambers, with a Glassear headset interface and a recommender powered by RAG and vector databases (PostgreSQL + pgvector) combining hybrid semantic search with AI-assisted curation.",
+        "imageUrl": "/images-webp/projects/glassplay.webp",
+        "skills": [
+          "RAG",
+          "Vector Databases",
+          "pgvector",
+          "Unity",
+          "VR",
+          "React",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "Supabase",
+          "PostgreSQL"
+        ],
+        "demoUrl": "/en/blog/glassplay/",
+        "demoLabel": "Read the case study",
+        "featured": true,
+        "date": "2025-06-18",
+        "startDate": "2025-06-18",
+        "endDate": "",
+        "order": 2
+      },
+      {
         "id": 2,
         "title": "NotionAI MyMind",
         "description": "Open-source \"second brain\": save any text, link, image, audio or video from the browser or phone into a searchable Notion database. In 2020, two years before ChatGPT, saved images were tagged automatically with computer vision (InceptionV3 or Clarifai). 284 GitHub stars and 700+ active users; later renamed Brainmate.",
@@ -1508,6 +1534,48 @@
         "endDate": "",
         "story": "I wanted to compare several Amazon products without jumping across ten tabs and share the comparison with my sister over WhatsApp. It grew into a full extension with its own web platform.",
         "order": 6
+      },
+      {
+        "id": 118,
+        "title": "Commit Run",
+        "description": "A 3D runner that turns any GitHub user’s history into a track: days with commits are towers and empty days breed bugs. It has a leaderboard, challenge links and shareable score cards.",
+        "imageUrl": "/images-webp/games/commit-run.webp",
+        "skills": [
+          "Game Development",
+          "Three.js",
+          "JavaScript",
+          "Cloudflare Workers"
+        ],
+        "demoUrl": "https://commit-run.pages.dev/",
+        "demoLabel": "Play Commit Run",
+        "featured": true,
+        "date": "2026-12-25",
+        "startDate": "2026-12-25",
+        "endDate": "",
+        "story": "I wanted to know what running through my own GitHub history would feel like. It’s the first game in the basement game room."
+      },
+      {
+        "id": 117,
+        "title": "InstaRemote — BLE & GPS Remote for Insta360",
+        "description": "Independent open-source Android and Wear OS app that turns any Android phone or Wear OS 3+ smartwatch into a Bluetooth LE GPS remote for the Insta360 X3. Features Wake-on-BLE (ORBIT beacon) to wake a powered-off camera, real-time GNSS telemetry with GPX/CSV export, synchronized external mic audio recording (.m4a with live VU meter), three connection topologies (phone direct, watch direct, companion), and an interactive 3D landing page at instaremote.app.",
+        "imageUrl": "/images-webp/projects/instaremote.webp",
+        "skills": [
+          "Android",
+          "Wear OS",
+          "Kotlin",
+          "Bluetooth LE",
+          "GPS / GNSS",
+          "Three.js"
+        ],
+        "demoUrl": "https://instaremote.app/",
+        "demoLabel": "Open InstaRemote",
+        "githubUrl": "https://github.com/elblogbruno/insta360-remote",
+        "featured": true,
+        "date": "2026-12-09",
+        "startDate": "2026-12-09",
+        "endDate": "",
+        "story": "I wanted to wake and control my Insta360 X3 from my watch or phone with real GPS telemetry and synced external audio without carrying proprietary remotes. It grew into a multi-module Android & Wear OS app with its own interactive 3D product tour.",
+        "order": 7
       }
     ],
     "subtitle": "Each project starts with why it exists. The stack, code and links come right after.",
@@ -1516,7 +1584,9 @@
     "present": "Present",
     "demo": "View project",
     "etsHint": "Project built at ÉTS Montreal. View education.",
-    "etsLabel": "View ÉTS Montreal in Education"
+    "etsLabel": "View ÉTS Montreal in Education",
+    "readMore": "Show more",
+    "readLess": "Show less"
   },
   "talks": {
     "mainPresentation": "Main presentation",
@@ -1526,6 +1596,18 @@
     "tabTalks": "Talks & Keynotes",
     "tabNews": "News & Press",
     "items": [
+      {
+        "id": 110,
+        "title": "Algorithms & Arts: Unveiling Social Impact of AI with Bruno Moya",
+        "event": "Algorithms & Arts Podcast · Càtedra UAB-Cruïlla",
+        "date": "2026-11-12",
+        "location": "UAB, Barcelona",
+        "description": "Conversation with Càtedra UAB-Cruïlla on the Algorithms & Arts podcast about how augmented reality and technology meet music through GlassMusic by Glassear, and the challenges of building proprietary AR hardware.",
+        "postUrl": "https://lnkd.in/p/eGPZ99Mj",
+        "videoUrl": "https://www.youtube.com/watch?v=1IUL85l2Khg",
+        "image": "/images-webp/talks/algorithms-and-arts-2026.webp",
+        "featured": true
+      },
       {
         "id": 104,
         "title": "Presenting Glassear at Inetum",
@@ -1555,6 +1637,7 @@
         "date": "2026-03-04",
         "location": "Barcelona, Spain",
         "description": "Pitch on the Catalan Arts / Generalitat de Catalunya stand about bringing smartphone-powered optical AR to a real context: music. Visitors tried a working Glassear One.",
+        "postUrl": "https://lnkd.in/p/eMyYG9rD",
         "image": "/images-webp/timeline/mwc-2026-glassmusic.webp",
         "featured": true
       },
@@ -2316,7 +2399,12 @@
     "switchToSpanish": "Switch to Spanish",
     "switchToEnglish": "Switch to English"
   },
+  "games": {
+    "url": "/en/games/",
+    "hero": "I also make games. They’re in the basement."
+  },
   "navigation": {
+    "games": "Game room",
     "hero": "Home",
     "about": "My story",
     "experience": "Experience",

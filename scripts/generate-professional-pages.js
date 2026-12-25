@@ -1,4 +1,4 @@
-// Only the bilingual landing is published; projects stay inside its sections.
+// The bilingual landing links to selected static articles. Legacy project pages stay retired.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -137,6 +137,7 @@ ${data.person.description}
 - [Resume](${origin}/resume/): career summary, also as [Markdown](${origin}/resume.md) and [PDF](${origin}${data.links.resume}).
 - [Projects](${origin}/projects/): selected work, also as [Markdown](${origin}/projects.md).
 ${data.projects.map((project) => `- [${project.title}](${absolute(project.url)}): ${project.outcome}`).join('\n')}
+- [Game room](${origin}/en/games/): browser games made by Bruno, starting with Commit Run (https://commit-run.pages.dev/).
 
 The landing is also available as Markdown: /index.md in Spanish and /en/index.md in English.
 Send \`Accept: text/markdown\` to either landing URL for its Markdown representation.
@@ -203,11 +204,15 @@ for (const lang of ['es', 'en']) {
   write(`${lang === 'en' ? 'en/' : ''}index.md`, home.markdown);
 }
 
-const alternates = ['es', 'en', 'x-default'].map(lang =>
-  `<xhtml:link rel="alternate" hreflang="${lang}" href="${origin}${lang === 'en' ? '/en/' : '/'}"/>`).join('');
+const languages = ['es', 'en', 'x-default'];
+const sitemapEntry = ([es, en]) => {
+  const alternates = languages.map(lang =>
+    `<xhtml:link rel="alternate" hreflang="${lang}" href="${origin}${lang === 'en' ? en : es}"/>`).join('');
+  return [es, en].map(route => `<url><loc>${origin}${route}</loc>${alternates}</url>`);
+};
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['/', '/en/'].map(route => `<url><loc>${origin}${route}</loc>${alternates}</url>`).join('\n')}
+${[['/', '/en/'], ['/blog/glassplay/', '/en/blog/glassplay/'], ['/juegos/', '/en/games/']].flatMap(sitemapEntry).join('\n')}
 </urlset>
 `);
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), `User-agent: *

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game room | Bruno Moya</title>
+  <meta name="description" content="Games made by Bruno Moya. They run in the browser, nothing to install.">
+  <meta name="theme-color" content="#1a2334">
+  <link rel="canonical" href="https://brunomoya.com/en/games/">
+  <link rel="alternate" hreflang="es" href="https://brunomoya.com/juegos/">
+  <link rel="alternate" hreflang="en" href="https://brunomoya.com/en/games/">
+  <link rel="alternate" hreflang="x-default" href="https://brunomoya.com/juegos/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Game room | Bruno Moya">
+  <meta property="og:description" content="Games made by Bruno Moya. They run in the browser, nothing to install.">
+  <meta property="og:url" content="https://brunomoya.com/en/games/">
+  <meta property="og:image" content="https://brunomoya.com/images-webp/games/og-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/fonts/montserrat/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/juegos/arcade.css?v=f7b314b3">
+  <script defer src="https://umami.brunomoya.com/script.js" data-website-id="9ee90309-39f6-4914-b42f-be92e8be3787" data-domains="brunomoya.com"></script>
+</head>
+<body>
+  <div class="doors" aria-hidden="true"><i></i><i></i></div>
+  <nav>
+    <a href="/en/"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Go up to floor 0</a>
+    <a href="/juegos/" hreflang="es" lang="es">Español</a>
+  </nav>
+  <main>
+    <header>
+      <p class="level" aria-hidden="true">−1</p>
+      <div><h1>Game room</h1><p>Down here are the games I make for fun. They run in the browser, nothing to install.</p></div>
+    </header>
+    <article class="machine" id="commit-run">
+      <div class="machine-copy">
+        <h2>Commit Run</h2>
+        <p class="description">Type a GitHub username and run through its history. Days with commits are towers to dodge; empty days breed bugs.</p>
+        <div class="actions">
+          <a class="play" href="https://commit-run.pages.dev/" data-umami-event="play-commit-run">Play Commit Run</a>
+          <a class="challenge" href="https://commit-run.pages.dev/midudev/upjjBL" data-umami-event="challenge-commit-run">Beat my score</a>
+        </div>
+        <dl>
+          <div><dt>Play with</dt><dd>Keyboard or touchscreen</dd></div>
+          <div><dt>Languages</dt><dd>Spanish, English and French</dd></div>
+          <div><dt>Leaderboard</dt><dd>One for every GitHub user</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <div class="cabinet">
+          <div class="marquee"><img src="/images-webp/games/commit-run-logo.svg" width="550" height="70" alt=""></div>
+          <a class="screen" href="https://commit-run.pages.dev/" aria-label="Play Commit Run" data-umami-event="play-commit-run">
+            <video src="/images-webp/games/commit-run.mp4" poster="/images-webp/games/commit-run.webp" width="720" height="540" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          </a>
+          <div class="deck">
+            <span class="stick" aria-hidden="true"></span>
+            <button type="button" class="pause" data-pause="Pause video" data-resume="Resume video" aria-label="Resume video" hidden></button>
+            <span class="buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="front">
+            <p class="score"><span>My score on midudev’s GitHub</span><b>11250</b><span class="sr">points</span></p>
+            <span class="coins" aria-hidden="true"><i></i><i></i></span>
+          </div>
+        </div>
+        <figcaption>On screen, an automatic run through my own GitHub.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <script>
+    // El vídeo solo arranca si la persona no ha pedido menos movimiento, y siempre se puede parar.
+    for (const cabinet of document.querySelectorAll('.cabinet')) {
+      const video = cabinet.querySelector('video'), button = cabinet.querySelector('.pause');
+      const sync = () => { button.classList.toggle('paused', video.paused); button.setAttribute('aria-label', video.paused ? button.dataset.resume : button.dataset.pause); };
+      video.onplay = video.onpause = sync; button.hidden = false; sync();
+      button.onclick = () => video.paused ? video.play() : video.pause();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>

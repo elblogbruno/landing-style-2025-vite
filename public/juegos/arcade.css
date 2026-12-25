@@ -1,0 +1,97 @@
+/* Planta −1: un sótano pintado como un aparcamiento, con las máquinas encendidas. */
+@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url('/fonts/montserrat/Montserrat-Regular.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url('/fonts/montserrat/Montserrat-Medium.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url('/fonts/montserrat/Montserrat-Bold.woff2') format('woff2'); }
+@font-face { font-family: Digital; font-display: swap; src: url('/fonts/digital-7.ttf') format('truetype'); }
+
+:root {
+  color-scheme: dark;
+  --wall: #1a2334; --paint: #1859bd; --floor: #0f1520; --ink: #f3f6fa; --muted: #bdcadb;
+  --cabinet: #8250df; --cabinet-dark: #5a2fb0; --coin: #ffc53d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--wall); color: var(--ink); font: 1rem/1.65 Montserrat, system-ui, sans-serif; }
+h1, h2, p, dl, dd, figure { margin: 0; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--coin); outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+nav, main { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+nav { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; font-size: .9rem; font-weight: 500; }
+nav a { display: inline-flex; align-items: center; gap: .5rem; padding-block: .4rem; text-underline-offset: .3em; }
+
+/* El rótulo pintado en la pared, de lado a lado, como en cualquier parking */
+header { position: relative; display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.25rem); padding-block: 1.1rem; }
+header { border-image: linear-gradient(var(--paint) 0 0) fill 0 / / 0 100vw; } /* pinta fuera de la caja sin crear scroll lateral */
+.level { font-size: clamp(4.5rem, 12vw, 8.5rem); font-weight: 700; line-height: .8; letter-spacing: -.06em; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.9rem); line-height: 1.1; letter-spacing: -.035em; }
+header div p { margin-top: .4rem; max-width: 46ch; line-height: 1.5; }
+
+.machine { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: clamp(2rem, 6vw, 5rem); padding-block: 3rem 2.5rem; }
+.machine::before { content: ""; position: absolute; inset: auto 0 0; height: 9.5rem; border-image: linear-gradient(#263249 .7rem, var(--floor) 0) fill 0 / / 0 100vw; }
+.machine > * { position: relative; }
+.machine-copy { align-self: center; padding-bottom: 9rem; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.08; letter-spacing: -.04em; }
+.description { margin-top: 1rem; max-width: 42ch; font-size: 1.1rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 1.75rem; }
+.play { padding: .95rem 1.5rem; border-radius: .5rem; background: var(--coin); color: #17253b; font-weight: 700; text-decoration: none; box-shadow: 0 .3rem 0 #b57d00; transition: transform .12s, box-shadow .12s; }
+.play:hover { background: #ffd166; }
+.play:active { transform: translateY(.25rem); box-shadow: 0 .05rem 0 #b57d00; }
+.challenge { padding-block: .6rem; font-weight: 500; text-underline-offset: .35em; }
+dl { display: grid; gap: .45rem; margin-top: 2rem; font-size: .92rem; }
+dl div { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
+dt { color: var(--muted); }
+dt::after { content: ":"; }
+dd { font-weight: 500; }
+
+/* La máquina */
+figure { justify-self: center; width: 100%; }
+figcaption { margin-top: 1.8rem; text-align: center; font-size: .85rem; color: var(--muted); }
+.cabinet { position: relative; }
+.cabinet::before { content: ""; position: absolute; inset: auto -8% -.6rem; height: 2.2rem; border-radius: 50%; background: #000a; filter: blur(12px); }
+.cabinet > * { position: relative; }
+.marquee { display: grid; place-items: center; padding: 1.1rem 8%; border: .55rem solid var(--cabinet-dark); border-bottom-width: .35rem; border-radius: .9rem .9rem 0 0; background: #f6f8fa; box-shadow: 0 0 3.5rem #f6f8fa38; }
+.marquee img { display: block; width: 100%; height: auto; }
+.screen { display: block; padding: 1.15rem 1.35rem 1.35rem; background: linear-gradient(90deg, var(--cabinet) .55rem, #090c12 .55rem calc(100% - .55rem), var(--cabinet) calc(100% - .55rem)); }
+.screen:focus-visible { z-index: 1; }
+.screen video { display: block; width: 100%; height: auto; border-radius: .7rem; box-shadow: 0 0 2.4rem #cfe9f540; }
+.deck { display: flex; align-items: center; justify-content: space-between; margin-inline: -4%; padding: 1rem 13% 1.15rem; background: linear-gradient(#a475f9, var(--cabinet)); clip-path: polygon(4% 0, 96% 0, 100% 72%, 100% 100%, 0 100%, 0 72%); }
+.stick { width: 2.7rem; height: 2.7rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ff8b90, #e5343f 45%, #a81c27); box-shadow: 0 .45rem 0 -.1rem #2c1658, 0 0 0 .45rem #4a2499; }
+.buttons { display: flex; gap: .75rem; }
+.buttons i { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #40c463; box-shadow: 0 .2rem 0 #216e39, 0 0 0 .2rem #4a2499; }
+.buttons i:nth-child(2) { background: #2f81f7; box-shadow: 0 .2rem 0 #0b3f9c, 0 0 0 .2rem #4a2499; }
+.buttons i:nth-child(3) { background: #db61a2; box-shadow: 0 .2rem 0 #8a2f61, 0 0 0 .2rem #4a2499; }
+.pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: .5rem; background: #2c1658; cursor: pointer; }
+.pause[hidden] { display: none; }
+.pause:hover { background: #43217f; }
+.pause:focus-visible { outline-offset: -3px; }
+.pause::before { content: ""; width: .85rem; height: .95rem; background: var(--ink); clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.pause.paused::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.front { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 9rem; padding: 1.2rem 8%; background: var(--cabinet-dark); border-inline: .55rem solid var(--cabinet); box-shadow: 0 .8rem #1c0f38; }
+.score { flex: 1; padding: .6rem .9rem .5rem; border-radius: .35rem; background: #14091f; font-size: .78rem; line-height: 1.4; color: #e3d5ff; }
+.score b { display: block; font: 2.9rem/1 Digital, monospace; letter-spacing: .06em; color: var(--coin); }
+.coins { display: flex; gap: .5rem; }
+.coins i { width: 1.6rem; height: 2.9rem; border-radius: .25rem; background: linear-gradient(#0000 38%, #1c0f38 38% 62%, #0000 62%) center / .28rem 100% no-repeat, #c9d1d9; }
+
+/* Al llegar se abren las puertas del ascensor */
+.doors { position: fixed; inset: 0; z-index: 9; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; pointer-events: none; visibility: hidden; animation: arrive 1.25s; }
+.doors i { background: linear-gradient(90deg, #b9c4cf, #d8e0e7 45%, #aab6c2); animation: open-left .85s .35s cubic-bezier(.6, 0, .2, 1) both; }
+.doors i:first-child { border-right: 2px solid #5b6b7b; }
+.doors i:last-child { border-left: 2px solid #5b6b7b; animation-name: open-right; }
+@keyframes arrive { from, to { visibility: visible; } }
+@keyframes open-left { to { transform: translateX(-101%); } }
+@keyframes open-right { to { transform: translateX(101%); } }
+
+@media (max-width: 52rem) {
+  .machine { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding-block: 2rem; }
+  .machine-copy { padding-bottom: 0; }
+  dl { margin-top: 1.5rem; }
+  figure { max-width: 25rem; padding-inline: 4%; }
+  .play { flex: 1 1 100%; text-align: center; }
+  .front { min-height: 7.5rem; }
+  .deck { padding-inline: 10%; }
+  .stick { width: 2.2rem; height: 2.2rem; }
+  .buttons { gap: .55rem; }
+  .buttons i { width: 1.4rem; height: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .doors { display: none; } .play { transition: none; } }

@@ -11,11 +11,11 @@ const FilterCategories: React.FC<FilterCategoryProps> = ({
   const { t } = useTranslation();
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-x-visible no-scrollbar py-1 max-w-full">
+    <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible no-scrollbar py-1 max-w-full">
       <h3 className={`text-base sm:text-lg font-semibold mr-1 shrink-0 ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>
         {t('projects.filterBy', 'Categorías:')}
       </h3>
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0 flex-nowrap sm:flex-wrap">
+      <div className="flex items-center gap-2 sm:gap-3 flex-nowrap sm:flex-wrap min-w-0">
         {categories.map(category => (
           <button
             key={category.id}

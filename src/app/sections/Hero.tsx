@@ -36,6 +36,8 @@ const Hero = memo(({ data, theme }: {
       <h1>{t('hero.title')}<span>{t('hero.titleAccent')}</span></h1>
       <p className="hero-welcome__roles">{t('hero.subtitle')}</p>
       <a className="hero-welcome__speaker" href="#talks">{t('hero.speaker')} <span aria-hidden="true">↗</span></a>
+      <br />
+      <a className="hero-welcome__speaker" href={t('games.url')}>{t('games.hero')} <span aria-hidden="true">↓</span></a>
       <p className="hero-welcome__story">{t('hero.description')}</p>
       <div className="hero-welcome__actions">
         <a className="hero-welcome__primary" href="#building">{t('hero.primaryCta')} <span aria-hidden="true">↗</span></a>

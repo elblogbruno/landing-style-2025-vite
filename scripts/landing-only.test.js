@@ -4,9 +4,9 @@ import test from 'node:test';
 
 const read = file => fs.readFileSync(file, 'utf8');
 
-test('the sitemap contains only the two languages of the landing', () => {
+test('the sitemap lists the landing, the GlassPlay article and the game room in both languages', () => {
   const urls = [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  assert.deepEqual(urls, ['https://brunomoya.com/', 'https://brunomoya.com/en/']);
+  assert.deepEqual(urls, ['/', '/en/', '/blog/glassplay/', '/en/blog/glassplay/', '/juegos/', '/en/games/'].map(route => 'https://brunomoya.com' + route));
 });
 
 test('retired HTML pages stay absent while landing schemas remain personal', () => {
@@ -33,4 +33,19 @@ test('retired routes redirect without capturing legacy version folders', () => {
     for (const [, pattern] of rules) assert.equal(new RegExp(pattern).test(`${version}/`), false);
   }
   assert.doesNotMatch(htaccess, /MD_TOKENS|MD_HREF/);
+});
+
+test('GlassPlay project cards link to the matching built article', () => {
+  for (const [lang, prefix, alternate] of [['es', '', '/en'], ['en', '/en', '']]) {
+    const projects = JSON.parse(read(`src/locales/${lang}/translation.json`)).projects.items;
+    const project = projects.find(item => item.title === 'GlassPlay');
+    assert.ok(project);
+    assert.equal(project.demoUrl, `${prefix}/blog/glassplay/`);
+    const article = read(`dist${project.demoUrl}index.html`);
+    assert.ok(article.includes(`<html lang="${lang}">`));
+    assert.ok(article.includes(`href="${alternate}/blog/glassplay/"`));
+    assert.ok(article.includes(`src="${project.imageUrl}"`));
+    assert.ok(fs.existsSync(`dist${project.imageUrl}`));
+    assert.match(article, /<h2>Unity[\s\S]+<h2>Frontend[\s\S]+<h2>Backend[\s\S]+pgvector[\s\S]+RAG/);
+  }
 });

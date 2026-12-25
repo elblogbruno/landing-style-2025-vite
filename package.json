@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "postinstall": "flowbite-react patch",
-    "prebuild": "node scripts/generate-professional-pages.js",
+    "prebuild": "node scripts/generate-professional-pages.js && node scripts/generate-games.js",
     "test": "node --test scripts/*.test.js",
     "postbuild": "node scripts/generate-i18n.js"
   },

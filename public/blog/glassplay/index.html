@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlassPlay · Vídeos a medida para una sesión hiperbárica | Bruno Moya</title>
+  <meta name="description" content="Cómo GlassPlay conecta Unity, React, FastAPI y un recomendador de vídeos con búsqueda semántica.">
+  <link rel="canonical" href="https://brunomoya.com/blog/glassplay/">
+  <link rel="alternate" hreflang="es" href="https://brunomoya.com/blog/glassplay/">
+  <link rel="alternate" hreflang="en" href="https://brunomoya.com/en/blog/glassplay/">
+  <link rel="alternate" hreflang="x-default" href="https://brunomoya.com/blog/glassplay/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="GlassPlay · Vídeos a medida para una sesión hiperbárica">
+  <meta property="og:description" content="Cómo GlassPlay conecta Unity, React, FastAPI y un recomendador de vídeos con búsqueda semántica.">
+  <meta property="og:url" content="https://brunomoya.com/blog/glassplay/">
+  <meta property="og:image" content="https://brunomoya.com/images-webp/projects/glassplay.webp">
+  <link rel="stylesheet" href="/blog/glassplay/article.css?v=7b760898">
+</head>
+<body>
+  <nav>
+    <a href="/#projects">← Volver a proyectos</a>
+    <a href="/en/blog/glassplay/" hreflang="en" lang="en">Read in English</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <p class="byline">Bruno Moya · Glassear</p>
+        <h1>GlassPlay · Vídeos a medida para una sesión hiperbárica</h1>
+        <p class="intro">GlassPlay prepara una selección de vídeos para acompañar una estancia en una cámara hiperbárica. La persona elige qué le interesa y el sistema organiza el contenido en bloques con un objetivo de 60 minutos. La sesión se puede reproducir en la web y la interfaz también se integra en las gafas Glassear.</p>
+        <ul class="article-links">
+          <li><a href="#context">Por qué existe</a></li>
+          <li><a href="#screenshots">Ver capturas</a></li>
+          <li><a href="#ai">Cómo recomienda</a></li>
+        </ul>
+      </header>
+      <figure>
+        <img src="/images-webp/projects/glassplay.webp" width="898" height="582" alt="Pantalla de GlassPlay con resultados de vídeo para la búsqueda «mindfulness».">
+        <figcaption>Captura de GlassPlay con resultados de búsqueda, duración y fuente de cada vídeo.</figcaption>
+      </figure>
+      <section id="context">
+        <h2>Por qué existe GlassPlay</h2>
+        <p>Una estancia en una cámara hiperbárica da tiempo para ver algo más largo que un vídeo suelto. El reto de GlassPlay era preparar de antemano una sesión audiovisual que encajara con la duración disponible y los gustos de cada persona, y que se pudiera manejar una vez colocado el visor.</p>
+        <p>La clínica aporta su propio contenido, como una bienvenida o un cierre. El usuario elige un objetivo principal, intereses secundarios y el tipo de clips que prefiere. GlassPlay organiza esa información en un plan de reproducción y también deja buscar vídeos concretos con texto o voz.</p>
+        <p>La experiencia conecta una web React para el usuario y el personal de clínica, una API FastAPI para generar las sesiones y un cliente Unity que lleva la interfaz al visor Glassear. Dentro del visor, el retículo permite seleccionar controles manteniendo la mirada.</p>
+      </section>
+      <section>
+        <h2>Unity · Llevar la web al visor</h2>
+        <p>Unity aloja la interfaz web en Vuplex WebView. El código C# traduce la dirección de la mirada a una posición sobre la página, muestra un retículo y permite activar controles de la interfaz. Un puente de mensajes comunica eventos del tutorial y la reproducción entre JavaScript y Unity, y permite recentrar la vista y ajustar la distancia interpupilar.</p>
+      </section>
+      <section>
+        <h2>Frontend · Del perfil al reproductor</h2>
+        <p>La interfaz usa React, TypeScript y Vite. El recorrido recoge la clínica, los intereses y las preferencias de formato. La web envía el perfil a FastAPI y guarda el plan devuelto en el almacenamiento local para que el reproductor pueda leer y reproducir los bloques en orden.</p>
+        <p>El personal de la clínica tiene un panel separado, con acceso mediante Supabase Auth, para gestionar contenido y usuarios y consultar métricas. El proyecto también incluye un recorrido de búsqueda directa de vídeos.</p>
+      </section>
+      <section>
+        <h2>Backend · Convertir un catálogo en una sesión</h2>
+        <p>FastAPI consulta un catálogo en Supabase/PostgreSQL que reúne vídeos compartidos y material propio de cada clínica. La selección usa categorías, etiquetas, idioma, duración e historial. Si el catálogo queda corto, el servicio puede ampliar la búsqueda a YouTube. El tiempo final depende del contenido disponible.</p>
+        <p>La base de datos distingue el plan de vídeos de la sesión de visualización que lo usa. Así puede registrar el uso por dispositivo y clínica y alimentar los informes del panel.</p>
+      </section>
+      <section id="screenshots">
+        <h2>El recorrido en imágenes</h2>
+        <p>Capturas del proyecto y de la interfaz ejecutada localmente. Selecciona una imagen para verla a tamaño completo.</p>
+        <h3>Preparación y perfil</h3>
+        <div class="screenshot-grid">
+          <figure>
+            <a href="/images-webp/projects/glassplay/welcome.webp"><img src="/images-webp/projects/glassplay/welcome.webp" width="375" height="812" alt="Bienvenida del tutorial móvil" loading="lazy" decoding="async"></a>
+            <figcaption>Bienvenida del tutorial móvil</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/headset-care.webp"><img src="/images-webp/projects/glassplay/headset-care.webp" width="375" height="812" alt="Instrucciones para cuidar el visor" loading="lazy" decoding="async"></a>
+            <figcaption>Instrucciones para cuidar el visor</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/headphones.webp"><img src="/images-webp/projects/glassplay/headphones.webp" width="375" height="812" alt="Paso para conectar los auriculares" loading="lazy" decoding="async"></a>
+            <figcaption>Paso para conectar los auriculares</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/profile.webp"><img src="/images-webp/projects/glassplay/profile.webp" width="375" height="667" alt="Selección del objetivo principal de contenido" loading="lazy" decoding="async"></a>
+            <figcaption>Selección del objetivo principal de contenido</figcaption>
+          </figure>
+        </div>
+        <h3>Uso del visor</h3>
+        <div class="screenshot-grid">
+          <figure>
+            <a href="/images-webp/projects/glassplay/orientation.webp"><img src="/images-webp/projects/glassplay/orientation.webp" width="892" height="1085" alt="Comprobación de la orientación del móvil en el simulador de escritorio" loading="lazy" decoding="async"></a>
+            <figcaption>Comprobación de la orientación del móvil en el simulador de escritorio</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/ipd.webp"><img src="/images-webp/projects/glassplay/ipd.webp" width="892" height="940" alt="Pantalla de calibración de la distancia interpupilar, antes de activar la cámara" loading="lazy" decoding="async"></a>
+            <figcaption>Pantalla de calibración de la distancia interpupilar, antes de activar la cámara</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/vr-tutorial.webp"><img src="/images-webp/projects/glassplay/vr-tutorial.webp" width="898" height="965" alt="Pantalla de bienvenida del tutorial del visor" loading="lazy" decoding="async"></a>
+            <figcaption>Pantalla de bienvenida del tutorial del visor</figcaption>
+          </figure>
+        </div>
+        <h3>Búsqueda y reproducción</h3>
+        <div class="screenshot-grid">
+          <figure>
+            <a href="/images-webp/projects/glassplay/search.webp"><img src="/images-webp/projects/glassplay/search.webp" width="898" height="965" alt="Menú de búsqueda con temas sugeridos y acceso al micrófono" loading="lazy" decoding="async"></a>
+            <figcaption>Menú de búsqueda con temas sugeridos y acceso al micrófono</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/voice.webp"><img src="/images-webp/projects/glassplay/voice.webp" width="898" height="965" alt="Indicador de que la búsqueda por voz está escuchando" loading="lazy" decoding="async"></a>
+            <figcaption>Indicador de que la búsqueda por voz está escuchando</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/playback.webp"><img src="/images-webp/projects/glassplay/playback.webp" width="898" height="965" alt="Reproducción de un vídeo con controles de pausa, avance y recentrado" loading="lazy" decoding="async"></a>
+            <figcaption>Reproducción de un vídeo con controles de pausa, avance y recentrado</figcaption>
+          </figure>
+        </div>
+        <h3>Operación de la clínica</h3>
+        <div class="screenshot-grid">
+          <figure>
+            <a href="/images-webp/projects/glassplay/dashboard.webp"><img src="/images-webp/projects/glassplay/dashboard.webp" width="1100" height="1045" alt="Panel de control con cuenta de demostración y sin datos de pacientes" loading="lazy" decoding="async"></a>
+            <figcaption>Panel de control con cuenta de demostración y sin datos de pacientes</figcaption>
+          </figure>
+          <figure>
+            <a href="/images-webp/projects/glassplay/catalog.webp"><img src="/images-webp/projects/glassplay/catalog.webp" width="1100" height="736" alt="Gestión del catálogo desde la misma cuenta de demostración" loading="lazy" decoding="async"></a>
+            <figcaption>Gestión del catálogo desde la misma cuenta de demostración</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="ai">
+        <h2>IA · Cómo funciona el recomendador</h2>
+        <p>GlassPlay contiene dos rutas de recomendación. El backend de búsqueda recupera vídeos mediante embeddings y coincidencias de texto. El backend de sesiones convierte un perfil en bloques de reproducción, con una ruta rápida basada en reglas y otra que incorpora curación con un modelo de lenguaje.</p>
+        <h3>Un ejemplo · De los gustos a los vídeos</h3>
+        <p>Imagina a una persona que elige deportes, añade viajes como interés secundario y prefiere clips cortos. El sistema puede usar ese mismo perfil para dos decisiones diferentes.</p>
+        <ol class="example-steps">
+          <li><strong>Recomendar el siguiente vídeo</strong><p>El feed busca candidatos relacionados con los intereses y con el vector del perfil. La búsqueda léxica recoge coincidencias directas y la vectorial puede recuperar contenido como «rutina de recuperación tras correr», aunque el título no diga «deportes». El ranking combina las señales y baja la prioridad del contenido repetitivo.</p></li>
+          <li><strong>Preparar toda la estancia</strong><p>El generador rápido coloca las piezas en una secuencia. Una bienvenida puede venir del catálogo de la clínica, el bloque principal puede centrarse en deportes, el de relajación en respiración y el de intereses ligeros en viajes. El cierre vuelve a usar material de la clínica cuando está disponible.</p></li>
+          <li><strong>Ajustar el plan al inventario</strong><p>La API intenta cubrir el tiempo de cada bloque con vídeos de duración adecuada. Si la primera búsqueda devuelve poco material, amplía los filtros y puede recurrir a YouTube. Al devolver el plan distingue la duración objetivo de la duración cubierta. El ejemplo ilustra la lógica del recomendador y no corresponde a una sesión real.</p></li>
+        </ol>
+        <table class="example-table">
+          <caption>Objetivos por bloque del generador rápido. Suman 59 minutos antes de ajustar el plan al inventario.</caption>
+          <thead><tr><th scope="col">Bloque</th><th scope="col">Objetivo configurado</th><th scope="col">Ejemplo de contenido</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Introducción de la clínica</th><td>7 min</td><td>Bienvenida de la clínica</td></tr>
+            <tr><th scope="row">Contenido específico</th><td>13 min</td><td>Técnica o recuperación deportiva</td></tr>
+            <tr><th scope="row">Relajación</th><td>20 min</td><td>Respiración o música tranquila</td></tr>
+            <tr><th scope="row">Intereses ligeros</th><td>12 min</td><td>Vídeos breves de viajes</td></tr>
+            <tr><th scope="row">Cierre de la clínica</th><td>7 min</td><td>Vídeo de cierre de la clínica</td></tr>
+          </tbody>
+        </table>
+        <h3>Indexación · Del vídeo al vector</h3>
+        <figure class="pipeline">
+          <figcaption>Indexación · Del vídeo al vector</figcaption>
+          <ol style="--steps: 3">
+            <li><strong>Catálogo</strong><span>Título, contexto y transcripción si está disponible</span></li>
+            <li><strong>Sentence Transformers</strong><span>BAAI/bge-m3 · vector normalizado</span></li>
+            <li><strong>PostgreSQL + pgvector</strong><span>ID del vídeo y metadatos vía vecs</span></li>
+          </ol>
+        </figure>
+        <p>El indexador compone un texto por vídeo y lo codifica con Sentence Transformers. El modelo por defecto en la configuración es <code>BAAI/bge-m3</code>, cuyo vector denso tiene 1024 dimensiones. Se aplica normalización L2 tanto a los documentos como a la consulta. La colección <code>content_embeddings</code> se crea con la dimensión del vector y un índice para distancia coseno. El ID permite recuperar después la ficha completa desde <code>content_items</code>.</p>
+        <h3>Recuperación · De la consulta al ranking</h3>
+        <figure class="pipeline">
+          <figcaption>Recuperación · De la consulta al ranking</figcaption>
+          <ol style="--steps: 4">
+            <li><strong>Consulta + clínica</strong><span>Por ejemplo, «respiración guiada»</span></li>
+            <li><strong>Recuperación híbrida</strong><span>Coincidencias léxicas + vecinos vectoriales</span></li>
+            <li><strong>Fusión RRF</strong><span>Orden conjunto por posición</span></li>
+            <li><strong>Lista de vídeos</strong><span>Fichas del catálogo y puntuaciones</span></li>
+          </ol>
+        </figure>
+        <p><strong>Rama léxica.</strong> La función se llama <code>bm25_search</code>. En este checkout usa <code>ILIKE</code> sobre título y contexto, y coincidencia de texto en etiquetas. Usa puntuaciones fijas de 1,0, 0,8 y 0,6 respectivamente.</p>
+        <p><strong>Rama vectorial.</strong> El sistema codifica la consulta con el mismo modelo y pide a <code>vecs</code> los vectores más cercanos. Si hay una clínica, recupera candidatos adicionales y conserva los de esa clínica y los globales. La similitud que devuelve el adaptador es un valor derivado de la posición, mientras que el orden de vecinos viene de la consulta vectorial.</p>
+        <p><strong>Reciprocal Rank Fusion (RRF).</strong> Suma <code>1 / (60 + posición)</code> por cada lista en la que aparece un vídeo. Por ejemplo, un candidato en 1.º lugar en la búsqueda vectorial y 3.º en la léxica suma <code>1/61 + 1/63 ≈ 0,0323</code>. La fusión usa posiciones y así puede combinar las dos señales sin calibrar sus puntuaciones. <code>POST /search/</code> conecta con un módulo llamado <code>rerank_simple</code> que conserva el orden y recorta la lista. El repositorio incluye por separado una implementación con <i>cross-encoder</i>.</p>
+        <p>Ejemplo ilustrativo. Una búsqueda de «respiración guiada» puede recuperar un vídeo titulado «Ejercicio de relajación de cinco minutos» si el contexto del vídeo lo acerca a la consulta en el espacio vectorial.</p>
+        <h3>Personalización del feed</h3>
+        <p>El endpoint <code>POST /search/personalized</code> parte de la sesión del espectador. Cada búsqueda combina el ranking de la consulta con vecinos del vector del perfil. El recomendador llama a esa fusión con un 60 % de peso para la consulta y un 40 % para el perfil. El vector del perfil puede reutilizarse durante 24 horas si coincide el hash del perfil. Después de agrupar búsquedas por interés, el feed elimina duplicados y vídeos vistos recientemente, y diversifica la selección con penalizaciones por etiquetas y contexto repetidos.</p>
+        <h3>Generación de sesiones · Reglas y curación con LLM</h3>
+        <figure class="pipeline">
+          <figcaption>Generación de sesiones · Reglas y curación con LLM</figcaption>
+          <ol style="--steps: 3">
+            <li><strong>Perfil y duración</strong><span>Clínica, intereses, formato y objetivo de tiempo</span></li>
+            <li><strong>Selección por bloque</strong><span>Filtros, historial y catálogo</span></li>
+            <li><strong>Plan de reproducción</strong><span>IDs de vídeos y duración por bloque</span></li>
+          </ol>
+        </figure>
+        <p><strong>Ruta rápida — <code>POST /api/v1/sessions/v2/generate-fast</code>.</strong> Consulta el catálogo por niveles. Empieza con filtros más estrictos, los relaja y amplía categorías mediante coincidencias de texto. Consulta el historial para evitar repeticiones cuando hay perfil e intenta cubrir la duración de cada bloque. Si faltan candidatos, puede recurrir a YouTube. En esta ruta, la relevancia se calcula con metadatos y reglas.</p>
+        <p><strong>Ruta con curación — <code>POST /api/v1/sessions/v2/generate</code>.</strong> El servicio configura <code>gpt-4o-mini</code> para proponer términos y filtros de búsqueda, evaluar lotes de candidatos y sugerir una secuencia. Usa respuestas estructuradas con esquemas Pydantic. La selección final resuelve los IDs contra el lote de candidatos, de modo que el reproductor recibe vídeos del catálogo.</p>
+        <p><strong>¿Dónde encaja RAG?</strong> La ruta de curación recupera candidatos y pasa sus metadatos al LLM como contexto. Es el patrón de recuperación y generación aplicado a una decisión de recomendación. El buscador vectorial y ese curador son recorridos distintos en el código. Los embeddings recuperan vídeos y el LLM ayuda a seleccionar y ordenar candidatos existentes.</p>
+      </section>
+    </article>
+    <footer><a href="/#projects">← Volver a proyectos</a></footer>
+  </main>
+</body>
+</html>

@@ -890,6 +890,32 @@
         "order": 1
       },
       {
+        "id": 116,
+        "title": "GlassPlay",
+        "description": "Sesiones de vídeo personalizadas para cámaras hiperbáricas, con interfaz para las gafas Glassear y un recomendador impulsado por RAG y bases de datos vectoriales (PostgreSQL + pgvector) que combina búsqueda semántica híbrida con curación asistida por IA.",
+        "imageUrl": "/images-webp/projects/glassplay.webp",
+        "skills": [
+          "RAG",
+          "Vector Databases",
+          "pgvector",
+          "Unity",
+          "VR",
+          "React",
+          "TypeScript",
+          "Python",
+          "FastAPI",
+          "Supabase",
+          "PostgreSQL"
+        ],
+        "demoUrl": "/blog/glassplay/",
+        "demoLabel": "Leer el caso de estudio",
+        "featured": true,
+        "date": "2025-06-18",
+        "startDate": "2025-06-18",
+        "endDate": "",
+        "order": 2
+      },
+      {
         "id": 2,
         "title": "NotionAI MyMind",
         "description": "\"Segundo cerebro\" de código abierto: guarda cualquier texto, enlace, imagen, audio o vídeo desde el navegador o el móvil en una base de datos de Notion con buscador. En 2020, dos años antes de ChatGPT, las imágenes se etiquetaban solas con visión por computador (InceptionV3 o Clarifai). 284 estrellas en GitHub y más de 700 usuarios activos; después pasó a llamarse Brainmate.",
@@ -1508,6 +1534,48 @@
         "endDate": "",
         "story": "Quería comparar varios productos de Amazon sin saltar entre diez pestañas y poder compartir la comparativa con mi hermana por WhatsApp. Terminó siendo una extensión completa con su propia plataforma web.",
         "order": 6
+      },
+      {
+        "id": 118,
+        "title": "Commit Run",
+        "description": "Juego de carreras en 3D que convierte el historial de cualquier usuario de GitHub en un circuito: los días con commits son torres y los días vacíos crían bugs. Incluye ranking, retos por enlace y tarjetas para compartir el resultado.",
+        "imageUrl": "/images-webp/games/commit-run.webp",
+        "skills": [
+          "Desarrollo de Juegos",
+          "Three.js",
+          "JavaScript",
+          "Cloudflare Workers"
+        ],
+        "demoUrl": "https://commit-run.pages.dev/",
+        "demoLabel": "Jugar a Commit Run",
+        "featured": true,
+        "date": "2026-12-25",
+        "startDate": "2026-12-25",
+        "endDate": "",
+        "story": "Quería saber cómo sería correr por mi propio historial de GitHub. Es el primer juego de la sala del sótano."
+      },
+      {
+        "id": 117,
+        "title": "InstaRemote — Mando BLE y GPS para Insta360",
+        "description": "Aplicación independiente de código abierto para Android y Wear OS que convierte cualquier teléfono o smartwatch Wear OS 3+ en un mando Bluetooth LE con GPS para la Insta360 X3. Incluye Wake-on-BLE (baliza ORBIT) para despertar la cámara apagada, telemetría GNSS en tiempo real con exportación GPX/CSV, grabación de audio externo sincronizado (.m4a con vúmetro en vivo), tres modos de conexión (teléfono directo, reloj directo y companion) y una landing interactiva 3D en instaremote.app.",
+        "imageUrl": "/images-webp/projects/instaremote.webp",
+        "skills": [
+          "Android",
+          "Wear OS",
+          "Kotlin",
+          "Bluetooth LE",
+          "GPS / GNSS",
+          "Three.js"
+        ],
+        "demoUrl": "https://instaremote.app/",
+        "demoLabel": "Abrir InstaRemote",
+        "githubUrl": "https://github.com/elblogbruno/insta360-remote",
+        "featured": true,
+        "date": "2026-12-09",
+        "startDate": "2026-12-09",
+        "endDate": "",
+        "story": "Quería despertar y controlar mi Insta360 X3 desde el reloj o el móvil con GPS real y audio externo sincronizado sin depender de mandos propietarios. Terminó siendo una app multi-módulo para Android y Wear OS con su propia web interactiva en 3D.",
+        "order": 7
       }
     ],
     "subtitle": "Cada proyecto empieza por por qué existe. El stack, el código y los enlaces vienen justo después.",
@@ -1516,7 +1584,9 @@
     "present": "Actualidad",
     "demo": "Ver proyecto",
     "etsHint": "Proyecto realizado en ÉTS Montreal. Ver formación.",
-    "etsLabel": "Ver ÉTS Montreal en Formación"
+    "etsLabel": "Ver ÉTS Montreal en Formación",
+    "readMore": "Ver más",
+    "readLess": "Ver menos"
   },
   "talks": {
     "mainPresentation": "Charla principal",
@@ -1536,6 +1606,18 @@
     "viewSlides": "Ver presentación",
     "featured": "Destacado",
     "items": [
+      {
+        "id": 110,
+        "title": "Algorithms & Arts: GlassMusic y el impacto social de la IA",
+        "event": "Podcast Algorithms & Arts · Càtedra UAB-Cruïlla",
+        "date": "2026-11-12",
+        "location": "UAB, Barcelona",
+        "description": "Conversación con la Càtedra UAB-Cruïlla en el podcast Algorithms & Arts sobre cómo la realidad aumentada y la tecnología se encuentran con la música a través de GlassMusic by Glassear, y los retos de emprender con hardware propio.",
+        "postUrl": "https://lnkd.in/p/eGPZ99Mj",
+        "videoUrl": "https://www.youtube.com/watch?v=1IUL85l2Khg",
+        "image": "/images-webp/talks/algorithms-and-arts-2026.webp",
+        "featured": true
+      },
       {
         "id": 104,
         "title": "Presentación de Glassear en Inetum",
@@ -1565,6 +1647,7 @@
         "date": "2026-03-04",
         "location": "Barcelona, España",
         "description": "Pitch en el stand de Catalan Arts / Generalitat de Catalunya sobre cómo llevar la realidad aumentada óptica impulsada por smartphones a un contexto real: la música. Los asistentes probaron un Glassear One funcional.",
+        "postUrl": "https://lnkd.in/p/eMyYG9rD",
         "image": "/images-webp/timeline/mwc-2026-glassmusic.webp",
         "featured": true
       },
@@ -2356,7 +2439,12 @@
     "switchToSpanish": "Cambiar a español",
     "switchToEnglish": "Cambiar a inglés"
   },
+  "games": {
+    "url": "/juegos/",
+    "hero": "También hago juegos. Están en el sótano."
+  },
   "navigation": {
+    "games": "Sala de juegos",
     "hero": "Inicio",
     "about": "Mi historia",
     "experience": "Experiencia",

@@ -68,3 +68,17 @@ A browser extension and web platform that turns open Amazon tabs into an interac
 - **Stack:** JavaScript, Chrome Extensions (MV3), PHP, MariaDB, HTML/CSS
 - **Case study:** https://www.compareamazon.es/
 - **Repository:** https://github.com/elblogbruno/CompareAmazon
+
+## InstaRemote — Android & Wear OS BLE GPS Remote for Insta360
+
+An independent open-source Android and Wear OS application that controls the Insta360 X3 over Bluetooth LE with Wake-on-BLE (ORBIT beacon), real-time GNSS telemetry streaming and GPX/CSV export, synchronized external mic audio recording (.m4a), and three connection topologies (phone direct, watch direct, companion).
+
+- **Problem:** Controlling an Insta360 X3 mounted on a helmet, handlebar or carbon pole normally requires proprietary GPS remotes or pulling out the phone, without synced external microphone audio or independent Wear OS control.
+- **Architecture:** Multi-module Kotlin/Android project separating pure-JVM protocol/domain layers (core-protocol, core-domain) from BLE transports (Direct BLE BE80, GPS Remote CE80, WakeAdvertiser), GNSS foreground streaming (core-location), Room/DataStore persistence with GPX/CSV export (core-storage), Wear OS sync (core-sync), and Android/Wear OS Compose UIs, paired with an interactive 3D product tour web app.
+- **AI / agentic:** N/A — deterministic hardware protocol and embedded telemetry application.
+- **Deterministic:** Direct BLE (BE80) and GPS Remote (CE80) protocol state machine with real camera state confirmation, ORBIT Wake-on-BLE advertising, screen-off GNSS foreground streaming, lockstep AAC 48 kHz audio recording, and JVM unit test suite.
+- **Role:** Creator and systems engineer
+- **Outcome:** Open-source Android & Wear OS 3+ app with verified Wake-on-BLE, live GNSS telemetry, synced external mic recording, and interactive 3D landing page at instaremote.app.
+- **Stack:** Kotlin, Android, Wear OS, Jetpack Compose, Bluetooth LE, Room, Three.js
+- **Case study:** https://instaremote.app/
+- **Repository:** https://github.com/elblogbruno/insta360-remote

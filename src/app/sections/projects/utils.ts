@@ -34,27 +34,35 @@ export const getSkillsForCategory = (skills: Skill[], category: string) => {
   return skills.filter(skill => skill.category === category);
 };
 
+const getProjectTimestamp = (project: Project) => {
+  const raw = project.date || project.startDate;
+  const ts = raw ? new Date(raw).getTime() : 0;
+  return Number.isNaN(ts) ? 0 : ts;
+};
+
 export const sortProjects = (projects: Project[]) => {
   return projects.sort((a, b) => {
     // First, prioritize featured projects
     if (a.featured && !b.featured) return -1;
     if (!a.featured && b.featured) return 1;
 
-    // Then respect manual ordering for the projects that tell the story
-    const aOrder = a.order ?? Number.POSITIVE_INFINITY;
-    const bOrder = b.order ?? Number.POSITIVE_INFINITY;
-    if (aOrder !== bOrder) return aOrder - bOrder;
-    
-    // Then prioritize ongoing projects (no end date or endDate is null)
+    // Sort featured projects by date (most recent first)
+    if (a.featured && b.featured) {
+      const dateDiff = getProjectTimestamp(b) - getProjectTimestamp(a);
+      if (dateDiff !== 0) return dateDiff;
+
+      const aOrder = a.order ?? Number.POSITIVE_INFINITY;
+      const bOrder = b.order ?? Number.POSITIVE_INFINITY;
+      return aOrder - bOrder;
+    }
+
+    // For regular projects, prioritize ongoing projects then most recent date
     const aIsOngoing = !a.endDate;
     const bIsOngoing = !b.endDate;
-    
+
     if (aIsOngoing && !bIsOngoing) return -1;
     if (!aIsOngoing && bIsOngoing) return 1;
-    
-    // Finally sort by start date (most recent first)
-    const dateA = new Date(a.startDate || a.date);
-    const dateB = new Date(b.startDate || b.date);
-    return dateB.getTime() - dateA.getTime();
+
+    return getProjectTimestamp(b) - getProjectTimestamp(a);
   });
 };

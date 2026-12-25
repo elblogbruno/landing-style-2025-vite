@@ -668,6 +668,15 @@ const MobileElevatorWidget: React.FC<MobileElevatorWidgetProps> = ({
                   </button>
                 );
               })}
+              {/* Sótano: la sala de juegos es una página aparte */}
+              <a
+                href={t('games.url')}
+                data-mobile-floor="games"
+                className={`col-span-2 min-h-14 p-2 rounded-lg flex items-center justify-center gap-3 ${isLight ? 'bg-blue-700 text-white' : 'bg-blue-500 text-gray-950'}`}
+              >
+                <span className="text-lg font-mono font-bold">−1</span>
+                <span className="text-sm font-medium">{t('navigation.games')}</span>
+              </a>
             </div>
           </div>
         )}

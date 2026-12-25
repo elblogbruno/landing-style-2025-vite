@@ -274,17 +274,17 @@ const Projects: React.FC<Omit<ProjectsProps, 'data'>> = React.memo(({ theme = 'd
       <h2 className={`text-3xl font-bold mb-2 ${theme === 'light' ? 'text-gray-800' : 'text-white'}`}>{projectsData.title}</h2>
       <p className={`text-sm sm:text-base max-w-2xl mb-6 ${theme === 'light' ? 'text-gray-600' : 'text-gray-400'}`}>{t('projects.subtitle')}</p>
 
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
-        <div className="flex-grow">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
+        <div className="flex-1 min-w-0">
           <FilterCategories {...filterCategoriesProps} />
         </div>
         
-        <div className="shrink-0 self-start sm:self-auto">
+        <div className="shrink-0 self-start">
           <button 
             type="button"
             onClick={toggleSkillsFilter}
             aria-expanded={showSkillsFilter}
-            className={`px-4 py-2.5 rounded-lg transition-all flex items-center font-medium text-sm shadow-sm active:scale-95 touch-manipulation ${
+            className={`whitespace-nowrap px-4 py-2.5 rounded-lg transition-all flex items-center font-medium text-sm shadow-sm active:scale-95 touch-manipulation ${
               showSkillsFilter
                 ? 'bg-blue-600 text-white shadow-blue-500/20'
                 : theme === 'light'

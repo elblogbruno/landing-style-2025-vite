@@ -42,7 +42,9 @@ for (const { lang, file, prefix, other } of homes) {
     const expected = {
       hero: [t.hero.name],
       experience: [t.experience.title, t.experience.items[0].company, t.experience.items[0].title],
-      projects: [t.projects.items.find((project) => project.featured).title],
+      projects: [t.projects.items
+        .filter((project) => project.featured)
+        .sort((a, b) => new Date(b.date || b.startDate).getTime() - new Date(a.date || a.startDate).getTime())[0].title],
       talks: [t.talks.unifiedTitle, (t.talks.items.find((talk) => talk.featured) || t.talks.items[0]).title],
       awards: [t.awards.title, t.awards.items[0].title]
     };

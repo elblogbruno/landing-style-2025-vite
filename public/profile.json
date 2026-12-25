@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "lastUpdated": "2026-11-22",
+  "lastUpdated": "2026-12-09",
   "name": "Bruno Moya",
   "alternateName": "Bruno Moya Ruiz",
   "headline": "Technical founder · AR hardware and agentic AI · Founder at Glassear · CTO at TopBrokers",
@@ -104,13 +104,24 @@
   "appearances": [
     {
       "kind": "talk",
+      "name": "Algorithms & Arts: Unveiling Social Impact of AI with Bruno Moya",
+      "event": "Algorithms & Arts Podcast · Càtedra UAB-Cruïlla",
+      "date": "2026-11-12",
+      "location": "UAB, Barcelona",
+      "note": "Conversation with Càtedra UAB-Cruïlla on the Algorithms & Arts podcast about how augmented reality and technology meet music through GlassMusic by Glassear, and the challenges of building proprietary AR hardware.",
+      "url": "https://www.youtube.com/watch?v=1IUL85l2Khg",
+      "postUrl": "https://lnkd.in/p/eGPZ99Mj",
+      "featured": true
+    },
+    {
+      "kind": "talk",
       "name": "GlassMusic by Glassear: optical AR for musicians",
       "event": "4YFN · Mobile World Congress 2026",
       "date": "2026-03-04",
       "location": "Barcelona, Spain",
       "note": "Pitch on the Catalan Arts / Generalitat de Catalunya stand about bringing smartphone-powered optical AR to a real context: music. Visitors tried a working Glassear One.",
-      "url": null,
-      "postUrl": null,
+      "url": "https://lnkd.in/p/eMyYG9rD",
+      "postUrl": "https://lnkd.in/p/eMyYG9rD",
       "featured": true
     },
     {
@@ -914,6 +925,43 @@
       "actionLabel": "Open CompareAmazon"
     },
     {
+      "id": "instaremote",
+      "name": "InstaRemote",
+      "title": "InstaRemote — Android & Wear OS BLE GPS Remote for Insta360",
+      "featured": true,
+      "category": "Mobile, Wearables & Hardware Protocols",
+      "repository": "https://github.com/elblogbruno/insta360-remote",
+      "url": "https://instaremote.app/",
+      "role": "Creator and systems engineer",
+      "outcome": "Open-source Android & Wear OS 3+ app with verified Wake-on-BLE, live GNSS telemetry, synced external mic recording, and interactive 3D landing page at instaremote.app.",
+      "problem": "Controlling an Insta360 X3 mounted on a helmet, handlebar or carbon pole normally requires proprietary GPS remotes or pulling out the phone, without synced external microphone audio or independent Wear OS control.",
+      "description": "An independent open-source Android and Wear OS application that controls the Insta360 X3 over Bluetooth LE with Wake-on-BLE (ORBIT beacon), real-time GNSS telemetry streaming and GPX/CSV export, synchronized external mic audio recording (.m4a), and three connection topologies (phone direct, watch direct, companion).",
+      "architecture": "Multi-module Kotlin/Android project separating pure-JVM protocol/domain layers (core-protocol, core-domain) from BLE transports (Direct BLE BE80, GPS Remote CE80, WakeAdvertiser), GNSS foreground streaming (core-location), Room/DataStore persistence with GPX/CSV export (core-storage), Wear OS sync (core-sync), and Android/Wear OS Compose UIs, paired with an interactive 3D product tour web app.",
+      "aiComponent": "N/A — deterministic hardware protocol and embedded telemetry application.",
+      "deterministicComponent": "Direct BLE (BE80) and GPS Remote (CE80) protocol state machine with real camera state confirmation, ORBIT Wake-on-BLE advertising, screen-off GNSS foreground streaming, lockstep AAC 48 kHz audio recording, and JVM unit test suite.",
+      "principle": "Reverse-engineer the protocol cleanly, confirm real hardware state, and let phone and watch work together or independently.",
+      "highlights": [
+        "Direct BLE camera control (7 video/photo modes, resolution/FPS, self-timer) with real camera state confirmation",
+        "Wake-on-BLE (ORBIT beacon) verified on Insta360 X3 to wake a powered-off camera with one tap",
+        "Real-time GNSS telemetry streaming with satellite count/accuracy and GPX/CSV track export",
+        "Synchronized AAC 48 kHz external/USB-C/Bluetooth mic audio recording (.m4a) with live VU meter",
+        "Three connection topologies: Phone Direct, Watch Direct (standalone Wear OS 3+ GPS), and Companion handoff"
+      ],
+      "technologies": [
+        "Kotlin",
+        "Android",
+        "Wear OS",
+        "Jetpack Compose",
+        "Bluetooth LE",
+        "Room",
+        "Three.js"
+      ],
+      "story": "Built to wake and control an Insta360 X3 from a Wear OS watch or Android phone with real GPS telemetry and synced external audio without proprietary remotes.",
+      "image": "/images-webp/projects/instaremote.webp",
+      "actionUrl": "https://instaremote.app/",
+      "actionLabel": "Open InstaRemote"
+    },
+    {
       "name": "Glassear One",
       "description": "Optical see-through AR headset that uses the user's smartphone as display and compute. Patent pending.",
       "url": "https://glassear.com/",
@@ -947,6 +995,18 @@
       ]
     },
     {
+      "name": "Commit Run",
+      "description": "A 3D runner that turns any GitHub user’s history into a track: days with commits are towers and empty days breed bugs. It has a leaderboard, challenge links and shareable score cards.",
+      "url": "https://commit-run.pages.dev/",
+      "technologies": [
+        "Game Development",
+        "Three.js",
+        "JavaScript",
+        "Cloudflare Workers"
+      ],
+      "date": "2026-12-25"
+    },
+    {
       "name": "Glassear Agent",
       "description": "The local agent for Glassear Studio, written in Rust: a glassear-agentd service split into workspace crates (protocol, core, security, transport, storage, process, plus Codex and Claude providers), shipped in a Tauri 2 desktop app that runs it as a sidecar.",
       "url": "https://glassear.com/",
@@ -971,6 +1031,25 @@
         "Voice Assistant"
       ],
       "date": "2026-01-01"
+    },
+    {
+      "name": "GlassPlay",
+      "description": "Personalised video sessions for hyperbaric chambers, with a Glassear headset interface and a recommender powered by RAG and vector databases (PostgreSQL + pgvector) combining hybrid semantic search with AI-assisted curation.",
+      "url": "/en/blog/glassplay/",
+      "technologies": [
+        "RAG",
+        "Vector Databases",
+        "pgvector",
+        "Unity",
+        "VR",
+        "React",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "date": "2025-06-18"
     },
     {
       "name": "GuideLife - PayRetailersUAB",

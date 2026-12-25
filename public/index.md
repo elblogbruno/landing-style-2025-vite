@@ -146,6 +146,20 @@ A browser extension and web platform that turns open Amazon tabs into an interac
 - [Repositorio](https://github.com/elblogbruno/CompareAmazon)
 - [Open CompareAmazon](https://www.compareamazon.es/)
 
+### [InstaRemote — Android & Wear OS BLE GPS Remote for Insta360](https://instaremote.app/)
+
+_Mobile, Wearables & Hardware Protocols_
+
+An independent open-source Android and Wear OS application that controls the Insta360 X3 over Bluetooth LE with Wake-on-BLE (ORBIT beacon), real-time GNSS telemetry streaming and GPX/CSV export, synchronized external mic audio recording (.m4a), and three connection topologies (phone direct, watch direct, companion).
+
+**Resultado:** Open-source Android & Wear OS 3+ app with verified Wake-on-BLE, live GNSS telemetry, synced external mic recording, and interactive 3D landing page at instaremote.app.
+
+**Tecnologías:** Kotlin, Android, Wear OS, Jetpack Compose, Bluetooth LE, Room, Three.js
+
+- [Caso de estudio](https://brunomoya.comhttps://instaremote.app/)
+- [Repositorio](https://github.com/elblogbruno/insta360-remote)
+- [Open InstaRemote](https://instaremote.app/)
+
 ## Enlaces profesionales
 
 - [Currículum](https://brunomoya.com/#experience)

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "commit-run",
+    "name": "Commit Run",
+    "playUrl": "https://commit-run.pages.dev/",
+    "recordUrl": "https://commit-run.pages.dev/midudev/upjjBL",
+    "record": 11250,
+    "es": {
+      "description": "Escribe un usuario de GitHub y corre por su historial. Los días con commits son torres que hay que esquivar; los días vacíos crían bugs.",
+      "play": "Jugar a Commit Run",
+      "recordCta": "Superar mi marca",
+      "recordLabel": "Mi marca en el GitHub de midudev",
+      "details": [["Se juega con", "Teclado o pantalla táctil"], ["Idiomas", "Español, inglés y francés"], ["Ranking", "Uno por cada usuario de GitHub"]],
+      "caption": "En la pantalla, una partida automática por mi propio GitHub."
+    },
+    "en": {
+      "description": "Type a GitHub username and run through its history. Days with commits are towers to dodge; empty days breed bugs.",
+      "play": "Play Commit Run",
+      "recordCta": "Beat my score",
+      "recordLabel": "My score on midudev’s GitHub",
+      "details": [["Play with", "Keyboard or touchscreen"], ["Languages", "Spanish, English and French"], ["Leaderboard", "One for every GitHub user"]],
+      "caption": "On screen, an automatic run through my own GitHub."
+    }
+  }
+]

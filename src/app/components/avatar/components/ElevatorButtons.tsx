@@ -221,6 +221,17 @@ const ElevatorButtons: React.FC<ElevatorButtonsProps> = ({
             </div>
           );
         })}
+        {/* Sótano: la sala de juegos es una página aparte */}
+        <a
+          href={t('games.url')}
+          title={t('navigation.games')}
+          aria-label={t('navigation.games')}
+          data-floor="games"
+          className={`w-9 h-9 shrink-0 rounded-md flex items-center justify-center border text-xs font-bold transition-colors
+            ${darkMode ? 'bg-blue-500 text-zinc-950 border-blue-400 hover:bg-blue-400' : 'bg-blue-700 text-white border-blue-800 hover:bg-blue-800'}`}
+        >
+          −1
+        </a>
       </div>
       
       {/* Indicadores minimalistas de servicio */}

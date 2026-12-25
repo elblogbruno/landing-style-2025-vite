@@ -156,6 +156,16 @@ A browser extension and web platform that turns open Amazon tabs into an interac
 
 [Repository](https://github.com/elblogbruno/CompareAmazon)
 
+### [InstaRemote — Android & Wear OS BLE GPS Remote for Insta360](https://instaremote.app/)
+
+An independent open-source Android and Wear OS application that controls the Insta360 X3 over Bluetooth LE with Wake-on-BLE (ORBIT beacon), real-time GNSS telemetry streaming and GPX/CSV export, synchronized external mic audio recording (.m4a), and three connection topologies (phone direct, watch direct, companion).
+
+**Outcome:** Open-source Android & Wear OS 3+ app with verified Wake-on-BLE, live GNSS telemetry, synced external mic recording, and interactive 3D landing page at instaremote.app.
+
+**Stack:** Kotlin, Android, Wear OS, Jetpack Compose, Bluetooth LE, Room, Three.js
+
+[Repository](https://github.com/elblogbruno/insta360-remote)
+
 ## Education
 
 - **Computer Science** - Universitat Autònoma de Barcelona (2019-2023), Barcelona, Spain
@@ -185,7 +195,8 @@ A browser extension and web platform that turns open Amazon tabs into an interac
 
 ## Talks and press
 
-- 2026-03-04 - GlassMusic by Glassear: optical AR for musicians (4YFN · Mobile World Congress 2026)
+- 2026-11-12 - Algorithms & Arts: Unveiling Social Impact of AI with Bruno Moya (Algorithms & Arts Podcast · Càtedra UAB-Cruïlla) [Link](https://www.youtube.com/watch?v=1IUL85l2Khg)
+- 2026-03-04 - GlassMusic by Glassear: optical AR for musicians (4YFN · Mobile World Congress 2026) [Link](https://lnkd.in/p/eMyYG9rD)
 - 2025-11-14 - How technology is transforming music (Vibez Festival 2025) [Link](https://www.linkedin.com/feed/update/urn:li:activity:7399441660272844801/)
 - 2025-06-12 - Presenting Glassear at Inetum (Inetum · Innovation and startups event) [Link](https://www.linkedin.com/feed/update/urn:li:activity:7339245901778944000/)
 - 2025-04-10 - GlassMusic pitch at Pier01 (Tech Barcelona · YOUZ Talent) [Link](https://www.linkedin.com/posts/glassear-bruno_glassmusic-glassmusic-musictech-activity-7316184469344804864-AFur/)
