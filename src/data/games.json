@@ -21,5 +21,25 @@
       "details": [["Play with", "Keyboard or touchscreen"], ["Languages", "Spanish, English and French"], ["Leaderboard", "One for every GitHub user"]],
       "caption": "On screen, an automatic run through my own GitHub."
     }
+  },
+  {
+    "id": "doce-puntos",
+    "name": "Doce Puntos",
+    "playUrl": "https://doce-puntos.pages.dev/",
+    "record": 12,
+    "es": {
+      "description": "Fútbol 5 en el escenario de un festival de la canción. Pasa, chuta y dale efecto al balón en el aire. Elige un truco antes de cada partido e intenta ganar a ocho países seguidos.",
+      "play": "Jugar a Doce Puntos",
+      "recordLabel": "La nota más alta en cada partido",
+      "details": [["Se juega con", "Teclado o pantalla táctil"], ["Idioma", "Español"], ["Sonido", "Opcional, se juega entero sin él"]],
+      "caption": "En la pantalla, un partido automático. Juego hecho por fans, sin relación con Eurovisión ni con los artistas."
+    },
+    "en": {
+      "description": "Five-a-side football on a song contest stage. Pass, shoot and bend the ball in mid-air. Pick a trick before each match and try to beat eight countries in a row.",
+      "play": "Play Doce Puntos",
+      "recordLabel": "The top mark in any match",
+      "details": [["Play with", "Keyboard or touchscreen"], ["Language", "Spanish only"], ["Sound", "Optional, fully playable without it"]],
+      "caption": "On screen, an automatic match. Fan-made game, not affiliated with Eurovision or the artists."
+    }
   }
 ]

@@ -995,6 +995,18 @@
       ]
     },
     {
+      "name": "Doce Puntos",
+      "description": "3D five-a-side football on a song contest stage. You pass, shoot and bend the ball in mid-air, and before each match you pick a trick that changes the rules. Every goal gets its own replay with lights and confetti.",
+      "url": "https://doce-puntos.pages.dev/",
+      "technologies": [
+        "Game Development",
+        "Three.js",
+        "JavaScript",
+        "Cloudflare Pages"
+      ],
+      "date": "2026-12-25"
+    },
+    {
       "name": "Commit Run",
       "description": "A 3D runner that turns any GitHub user’s history into a track: days with commits are towers and empty days breed bugs. It has a leaderboard, challenge links and shareable score cards.",
       "url": "https://commit-run.pages.dev/",

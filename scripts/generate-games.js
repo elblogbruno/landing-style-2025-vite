@@ -1,5 +1,6 @@
 // La sala de juegos (planta −1): /juegos/ y /en/games/. Para añadir un juego, una ficha en
 // src/data/games.json y <id>.mp4, <id>.webp y <id>-logo.svg en public/images-webp/games/.
+// recordUrl y recordCta son opcionales (reto por enlace). Los colores de cada máquina están en arcade.css.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,8 +29,8 @@ const machine = (game, lang, t) => {
         <h2>${esc(game.name)}</h2>
         <p class="description">${esc(g.description)}</p>
         <div class="actions">
-          <a class="play" href="${esc(game.playUrl)}" data-umami-event="play-${game.id}">${esc(g.play)}</a>
-          <a class="challenge" href="${esc(game.recordUrl)}" data-umami-event="challenge-${game.id}">${esc(g.recordCta)}</a>
+          <a class="play" href="${esc(game.playUrl)}" data-umami-event="play-${game.id}">${esc(g.play)}</a>${game.recordUrl ? `
+          <a class="challenge" href="${esc(game.recordUrl)}" data-umami-event="challenge-${game.id}">${esc(g.recordCta)}</a>` : ''}
         </div>
         <dl>
 ${g.details.map(([term, value]) => `          <div><dt>${esc(term)}</dt><dd>${esc(value)}</dd></div>`).join('\n')}

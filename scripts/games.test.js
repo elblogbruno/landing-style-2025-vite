@@ -10,6 +10,7 @@ test('the game room is built in both languages, reachable from the landing, with
     const html = read(`dist${page}index.html`);
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(read(home).includes(`href="${page}"`), `${home} should link to ${page}`);
+    assert.ok(!html.includes('undefined'), `${page} has a missing field`);
     for (const game of games) assert.ok(html.includes(game[lang].play) && html.includes(`href="${game.playUrl}"`));
     for (const [, src] of html.matchAll(/(?:src|poster|content)="(?:https:\/\/brunomoya\.com)?(\/images-webp\/[^"]+)"/g))
       assert.ok(fs.statSync(`dist${src}`).size > 0, src);

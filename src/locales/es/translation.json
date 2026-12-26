@@ -1536,6 +1536,25 @@
         "order": 6
       },
       {
+        "id": 119,
+        "title": "Doce Puntos",
+        "description": "Fútbol 5 en 3D sobre el escenario de un festival de la canción. Se pasa, se chuta y se da efecto al balón en el aire, y antes de cada partido se elige un truco que cambia las reglas. Cada gol tiene su repetición con luces y confeti.",
+        "imageUrl": "/images-webp/games/doce-puntos.webp",
+        "skills": [
+          "Desarrollo de Juegos",
+          "Three.js",
+          "JavaScript",
+          "Cloudflare Pages"
+        ],
+        "demoUrl": "https://doce-puntos.pages.dev/",
+        "demoLabel": "Jugar a Doce Puntos",
+        "featured": true,
+        "date": "2026-12-25",
+        "startDate": "2026-12-25",
+        "endDate": "",
+        "story": "Quería un juego de fútbol distinto para el móvil, que se pudiera jugar sin sonido, y lo mezclé con un festival de la canción."
+      },
+      {
         "id": 118,
         "title": "Commit Run",
         "description": "Juego de carreras en 3D que convierte el historial de cualquier usuario de GitHub en un circuito: los días con commits son torres y los días vacíos crían bugs. Incluye ranking, retos por enlace y tarjetas para compartir el resultado.",

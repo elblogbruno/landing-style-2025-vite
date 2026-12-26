@@ -19,7 +19,7 @@ Bruno Moya is a technical founder and software engineer based in Barcelona. Foun
 - [GeoCut (formerly MapAnim)](https://geocut.app/): An interactive route-animation editor combining itinerary editing, camera controls, map styling and a frame-by-frame export pipeline.
 - [CompareAmazon — Smart Amazon Comparison Extension & Web Platform](https://www.compareamazon.es/): Live Chrome/Edge Manifest V3 extension and PHP/MariaDB sharing platform at compareamazon.es.
 - [InstaRemote — Android & Wear OS BLE GPS Remote for Insta360](https://instaremote.app/): Open-source Android & Wear OS 3+ app with verified Wake-on-BLE, live GNSS telemetry, synced external mic recording, and interactive 3D landing page at instaremote.app.
-- [Game room](https://brunomoya.com/en/games/): browser games made by Bruno, starting with Commit Run (https://commit-run.pages.dev/).
+- [Game room](https://brunomoya.com/en/games/): browser games made by Bruno: Commit Run (https://commit-run.pages.dev/) and Doce Puntos (https://doce-puntos.pages.dev/).
 
 The landing is also available as Markdown: /index.md in Spanish and /en/index.md in English.
 Send `Accept: text/markdown` to either landing URL for its Markdown representation.

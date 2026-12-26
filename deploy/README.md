@@ -70,6 +70,13 @@ after publication and the legacy folders were unchanged (paths, sizes and dates 
 
 Server backup of the 5 changed files: `/root/bruno-games-20261225/before-active.tar.gz`.
 
+### Doce Puntos added 2026-12-26
+
+Second machine; the game itself stays on Cloudflare Pages (doce-puntos.pages.dev). `recordUrl` and
+`recordCta` are now optional, and each cabinet takes its colours from `#<id>` in `arcade.css`.
+21 files uploaded (14 new, 7 changed). Server backup of the 7 changed files:
+`/root/bruno-games-20261226/before-active.tar.gz`.
+
 ## AI agent analytics
 
 Umami only counts what its browser script reports, so agents (which never run JS, and

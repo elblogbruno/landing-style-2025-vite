@@ -137,7 +137,7 @@ ${data.person.description}
 - [Resume](${origin}/resume/): career summary, also as [Markdown](${origin}/resume.md) and [PDF](${origin}${data.links.resume}).
 - [Projects](${origin}/projects/): selected work, also as [Markdown](${origin}/projects.md).
 ${data.projects.map((project) => `- [${project.title}](${absolute(project.url)}): ${project.outcome}`).join('\n')}
-- [Game room](${origin}/en/games/): browser games made by Bruno, starting with Commit Run (https://commit-run.pages.dev/).
+- [Game room](${origin}/en/games/): browser games made by Bruno: Commit Run (https://commit-run.pages.dev/) and Doce Puntos (https://doce-puntos.pages.dev/).
 
 The landing is also available as Markdown: /index.md in Spanish and /en/index.md in English.
 Send \`Accept: text/markdown\` to either landing URL for its Markdown representation.
