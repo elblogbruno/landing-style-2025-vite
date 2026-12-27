@@ -11,6 +11,8 @@
   --cabinet: #8250df; --cabinet-dark: #5a2fb0; --cabinet-lit: #a475f9; --cabinet-ring: #4a2499; --cabinet-hover: #43217f; --cabinet-deep: #2c1658; --cabinet-base: #1c0f38; --marquee: #f6f8fa;
 }
 #doce-puntos { --cabinet: #e0225a; --cabinet-dark: #8f1039; --cabinet-lit: #ff6f9a; --cabinet-ring: #74102f; --cabinet-hover: #6d1533; --cabinet-deep: #4a0a20; --cabinet-base: #2e0614; --marquee: #170b12; }
+#palito { --cabinet: #8a5a34; --cabinet-dark: #4f2f18; --cabinet-lit: #b98352; --cabinet-ring: #3d2412; --cabinet-hover: #4a2c15; --cabinet-deep: #2a180b; --cabinet-base: #1a0f07; --marquee: #1b1d1f; }
+#farero { --cabinet: #1c8a8f; --cabinet-dark: #0d4a52; --cabinet-lit: #4cc3bd; --cabinet-ring: #0a3d45; --cabinet-hover: #0f4650; --cabinet-deep: #072e36; --cabinet-base: #041d22; --marquee: #0b3038; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background: var(--wall); color: var(--ink); font: 1rem/1.65 Montserrat, system-ui, sans-serif; }
 h1, h2, p, dl, dd, figure { margin: 0; }

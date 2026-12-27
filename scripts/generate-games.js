@@ -1,6 +1,6 @@
 // La sala de juegos (planta −1): /juegos/ y /en/games/. Para añadir un juego, una ficha en
 // src/data/games.json y <id>.mp4, <id>.webp y <id>-logo.svg en public/images-webp/games/.
-// recordUrl y recordCta son opcionales (reto por enlace). Los colores de cada máquina están en arcade.css.
+// recordUrl y recordCta son opcionales (reto por enlace). unit, también: qué cuenta el marcador si no son puntos. Los colores de cada máquina están en arcade.css.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,7 +48,7 @@ ${g.details.map(([term, value]) => `          <div><dt>${esc(term)}</dt><dd>${es
             <span class="buttons" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="front">
-            <p class="score"><span>${esc(g.recordLabel)}</span><b>${game.record}</b><span class="sr">${esc(t.points)}</span></p>
+            <p class="score"><span>${esc(g.recordLabel)}</span><b>${game.record}</b><span class="sr">${esc(g.unit ?? t.points)}</span></p>
             <span class="coins" aria-hidden="true"><i></i><i></i></span>
           </div>
         </div>

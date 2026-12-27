@@ -77,6 +77,15 @@ Second machine; the game itself stays on Cloudflare Pages (doce-puntos.pages.dev
 21 files uploaded (14 new, 7 changed). Server backup of the 7 changed files:
 `/root/bruno-games-20261226/before-active.tar.gz`.
 
+### Palito and Farero added 2026-12-27
+
+Third and fourth machines. Unlike the others, both games are served from this server, in
+`public_html/games/palito/` and `public_html/games/farero/`. They are not part of this repository or
+its build, so `games.json` links them by full URL and a whole-root delete would remove them.
+`unit` is a new optional field: what the score counts when it is not points.
+9 files uploaded (6 new, 3 changed). Server backup of the 3 changed files:
+`/root/bruno-games-20261227/before-active.tar.gz`.
+
 ## AI agent analytics
 
 Umami only counts what its browser script reports, so agents (which never run JS, and

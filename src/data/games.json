@@ -41,5 +41,49 @@
       "details": [["Play with", "Keyboard or touchscreen"], ["Language", "Spanish only"], ["Sound", "Optional, fully playable without it"]],
       "caption": "On screen, an automatic match. Fan-made game, not affiliated with Eurovision or the artists."
     }
+  },
+  {
+    "id": "palito",
+    "name": "Palito",
+    "playUrl": "https://brunomoya.com/games/palito/",
+    "record": 102,
+    "es": {
+      "description": "Un taller en 3D donde lo que pone en el cartel es lo que hay. Añade un palito, gira una vocal o vuelca la sílaba y el agua se convierte en fuego. Son puzles con humor, y sales leyendo coreano.",
+      "play": "Jugar a Palito",
+      "recordLabel": "Palabras coreanas en el catálogo",
+      "unit": "palabras",
+      "details": [["Se juega con", "Ratón, teclado o pantalla táctil"], ["Idioma", "Español"], ["Hace falta saber coreano", "No, se aprende jugando"]],
+      "caption": "En la pantalla, varios encargos resueltos automáticamente."
+    },
+    "en": {
+      "description": "A 3D workshop where whatever the sign says is what you get. Add a stick, turn a vowel or flip the syllable, and water becomes fire. Puzzles with a sense of humour that teach you to read Korean.",
+      "play": "Play Palito",
+      "recordLabel": "Korean words in the catalogue",
+      "unit": "words",
+      "details": [["Play with", "Mouse, keyboard or touchscreen"], ["Language", "Spanish only"], ["Korean needed", "None, you learn it as you play"]],
+      "caption": "On screen, several orders solved automatically."
+    }
+  },
+  {
+    "id": "farero",
+    "name": "Farero",
+    "playUrl": "https://brunomoya.com/games/farero/",
+    "record": 8,
+    "es": {
+      "description": "Eres el farero de una isla y las sirenas llaman a los barcos. Tú solo tienes la luz: gírala despacio para llevarlos a puerto sin que acaben en las rocas.",
+      "play": "Jugar a Farero",
+      "recordLabel": "Noches que hay que aguantar",
+      "unit": "noches",
+      "details": [["Se juega con", "Ratón, teclado o pantalla táctil"], ["Idioma", "Español"], ["Entre noches", "Eliges una mejora para el faro"]],
+      "caption": "En la pantalla, una noche jugada automáticamente."
+    },
+    "en": {
+      "description": "You keep the lighthouse on a small island, and the sirens are calling the ships. All you have is the light: turn it slowly to bring them into port and keep them off the rocks.",
+      "play": "Play Farero",
+      "recordLabel": "Nights you have to last",
+      "unit": "nights",
+      "details": [["Play with", "Mouse, keyboard or touchscreen"], ["Language", "Spanish only"], ["Between nights", "You pick an upgrade for the lighthouse"]],
+      "caption": "On screen, a night played automatically."
+    }
   }
 ]
